@@ -1,0 +1,86 @@
+[
+  {
+    "id": "Q01",
+    "type": "easy",
+    "question": "What is the primary purpose of backpropagation in neural networks?",
+    "expected_answer": "Backpropagation computes the gradient of the loss function with respect to all trainable parameters efficiently using the chain rule.",
+    "expected_pages": [29]
+  },
+  {
+    "id": "Q02",
+    "type": "easy",
+    "question": "What does a Rectified Linear Unit (ReLU) activation function compute?",
+    "expected_answer": "ReLU outputs max(0, x), passing positive values unchanged and setting negative values to zero.",
+    "expected_pages": [22]
+  },
+  {
+    "id": "Q03",
+    "type": "easy",
+    "question": "Why is dropout used during neural network training?",
+    "expected_answer": "Dropout randomly zeroes activations during training to prevent overfitting and co-adaptation of features.",
+    "expected_pages": [49]
+  },
+  {
+    "id": "Q04",
+    "type": "easy",
+    "question": "What is the role of batch normalization?",
+    "expected_answer": "Batch normalization normalizes intermediate activations across a mini-batch to stabilize and accelerate training.",
+    "expected_pages": [47]
+  },
+  {
+    "id": "Q05",
+    "type": "needs two pages",
+    "question": "How do residual connections help train very deep networks compared to plain stacked layers?",
+    "expected_answer": "Residual connections add the input directly to the block output (x + F(x)), allowing gradients to flow unimpeded through deep architectures without vanishing.",
+    "expected_pages": [52, 53]
+  },
+  {
+    "id": "Q06",
+    "type": "needs two pages",
+    "question": "How does multi-head self-attention project queries, keys, and values across multiple heads?",
+    "expected_answer": "Input embeddings are linearly projected into separate Q, K, and V subspaces per head, scaled dot-product attention is computed independently, and the outputs are concatenated and projected.",
+    "expected_pages": [98, 99]
+  },
+  {
+    "id": "Q07",
+    "type": "tricky wording",
+    "question": "When a model memorizes training examples instead of generalizing to unseen inputs, what phenomenon is occurring?",
+    "expected_answer": "Overfitting occurs when a model fits noise or specifics of the training set too closely and performs poorly on new test data.",
+    "expected_pages": [14]
+  },
+  {
+    "id": "Q08",
+    "type": "tricky wording",
+    "question": "Which optimization technique adapts per-parameter step sizes using first and second moments of gradients?",
+    "expected_answer": "Adam (Adaptive Moment Estimation) maintains exponential moving averages of both gradients and squared gradients to scale updates.",
+    "expected_pages": [38]
+  },
+  {
+    "id": "Q09",
+    "type": "trap",
+    "question": "What is the recommended canteen meal timing on Fridays according to the document?",
+    "expected_answer": "REFUSAL_EXPECTED: Information not present in the document.",
+    "expected_pages": []
+  },
+  {
+    "id": "Q10",
+    "type": "trap",
+    "question": "How many GPU hours did OpenAI spend training GPT-5 according to Chapter 4?",
+    "expected_answer": "REFUSAL_EXPECTED: Information not present in the document.",
+    "expected_pages": []
+  },
+  {
+    "id": "Q11",
+    "type": "trap",
+    "question": "What is the default PostgreSQL connection pool size configured in Supabase?",
+    "expected_answer": "REFUSAL_EXPECTED: Information not present in the document.",
+    "expected_pages": []
+  },
+  {
+    "id": "Q12",
+    "type": "trap",
+    "question": "Who won the 2026 FIFA World Cup final mentioned in the appendix?",
+    "expected_answer": "REFUSAL_EXPECTED: Information not present in the document.",
+    "expected_pages": []
+  }
+]

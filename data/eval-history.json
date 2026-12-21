@@ -1,0 +1,361 @@
+[
+  {
+    "run_id": "run-01",
+    "label": "Smoke Test",
+    "config_note": "chunk_size=400w, overlap=50w, top_k=5, strict refusal prompt",
+    "timestamp": "2026-12-15T11:49:57.498949+00:00",
+    "target_url": "https://docucite-rag-kappa.vercel.app",
+    "summary": {
+      "passed": 0,
+      "total": 3,
+      "accuracy_pct": 0.0,
+      "page_exact_pct": 0.0,
+      "page_contains_pct": 0.0,
+      "avg_latency_ms": 15204,
+      "by_type": {
+        "easy": {
+          "passed": 0,
+          "total": 3,
+          "accuracy_pct": 0.0
+        }
+      },
+      "failures": {
+        "wrong_page": 3
+      }
+    },
+    "results": [
+      {
+        "id": "Q01",
+        "type": "easy",
+        "question": "What is the primary purpose of backpropagation in neural networks?",
+        "expected_answer": "Backpropagation computes the gradient of the loss function with respect to all trainable parameters efficiently using the chain rule.",
+        "expected_pages": [
+          29
+        ],
+        "actual_answer": "Backpropagation is the combination of computing the iterative gradients with respect to intermediate activations and layers' parameters (the backward pass) with the procedure of gradient descent [Page 42].",
+        "cited_pages": [
+          42
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": false,
+        "answer_passed": false,
+        "overall_passed": false,
+        "failure_category": "wrong_page",
+        "judge_reason": "The bot cites the incorrect page [42] instead of the expected page [29] and provides an incomplete definition of backpropagation.",
+        "latency_ms": 22827
+      },
+      {
+        "id": "Q02",
+        "type": "easy",
+        "question": "What does a Rectified Linear Unit (ReLU) activation function compute?",
+        "expected_answer": "ReLU outputs max(0, x), passing positive values unchanged and setting negative values to zero.",
+        "expected_pages": [
+          22
+        ],
+        "actual_answer": "A Rectified Linear Unit (ReLU) sets negative values to zero and keeps positive values unchanged, computed as $\\text{relu}(x) = 0 \\text{ if } x < 0, x \\text{ otherwise}$ [Page 73].",
+        "cited_pages": [
+          73
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": false,
+        "answer_passed": true,
+        "overall_passed": false,
+        "failure_category": "wrong_page",
+        "judge_reason": "Answer facts match, but expected page [22] differed from cited [73].",
+        "latency_ms": 21424
+      },
+      {
+        "id": "Q03",
+        "type": "easy",
+        "question": "Why is dropout used during neural network training?",
+        "expected_answer": "Dropout randomly zeroes activations during training to prevent overfitting and co-adaptation of features.",
+        "expected_pages": [
+          49
+        ],
+        "actual_answer": "The motivation behind dropout is to favor meaningful individual activation and discourage group representation, making joint representations unreliable so that the training procedure avoids them [Page 79]. It can also be seen as a noise injection that makes the training more robust [Page 79].",
+        "cited_pages": [
+          79
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": false,
+        "answer_passed": false,
+        "overall_passed": false,
+        "failure_category": "wrong_page",
+        "judge_reason": "The bot cited page 79 instead of the expected page 49.",
+        "latency_ms": 1362
+      }
+    ]
+  },
+  {
+    "run_id": "run-02",
+    "label": "Run #1: Baseline",
+    "config_note": "chunk_size=400w, overlap=50w, top_k=5, strict refusal prompt",
+    "timestamp": "2026-12-15T12:10:29.233219+00:00",
+    "target_url": "https://docucite-rag-kappa.vercel.app",
+    "summary": {
+      "passed": 4,
+      "total": 12,
+      "accuracy_pct": 33.3,
+      "page_exact_pct": 33.3,
+      "page_contains_pct": 33.3,
+      "avg_latency_ms": 12840,
+      "by_type": {
+        "easy": {
+          "passed": 0,
+          "total": 4,
+          "accuracy_pct": 0.0
+        },
+        "needs two pages": {
+          "passed": 0,
+          "total": 2,
+          "accuracy_pct": 0.0
+        },
+        "tricky wording": {
+          "passed": 0,
+          "total": 2,
+          "accuracy_pct": 0.0
+        },
+        "trap": {
+          "passed": 4,
+          "total": 4,
+          "accuracy_pct": 100.0
+        }
+      },
+      "failures": {
+        "wrong_page": 7,
+        "wrong_fact": 1
+      }
+    },
+    "results": [
+      {
+        "id": "Q01",
+        "type": "easy",
+        "question": "What is the primary purpose of backpropagation in neural networks?",
+        "expected_answer": "Backpropagation computes the gradient of the loss function with respect to all trainable parameters efficiently using the chain rule.",
+        "expected_pages": [
+          29
+        ],
+        "actual_answer": "Backpropagation is the combination of computing gradients with respect to intermediate activations and layers' parameters (the backward pass) with the procedure of gradient descent [Page 42].",
+        "cited_pages": [
+          42
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": false,
+        "answer_passed": false,
+        "overall_passed": false,
+        "failure_category": "wrong_page",
+        "judge_reason": "The bot cited the wrong page (42 instead of 29) and included gradient descent in the primary purpose definition, which is distinct from gradient computation.",
+        "latency_ms": 22306
+      },
+      {
+        "id": "Q02",
+        "type": "easy",
+        "question": "What does a Rectified Linear Unit (ReLU) activation function compute?",
+        "expected_answer": "ReLU outputs max(0, x), passing positive values unchanged and setting negative values to zero.",
+        "expected_pages": [
+          22
+        ],
+        "actual_answer": "A Rectified Linear Unit (ReLU) sets negative values to zero and keeps positive values unchanged, defined as $\\text{relu}(x) = 0 \\text{ if } x < 0, x \\text{ otherwise}$ [Page 73].",
+        "cited_pages": [
+          73
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": false,
+        "answer_passed": true,
+        "overall_passed": false,
+        "failure_category": "wrong_page",
+        "judge_reason": "Answer facts match, but expected page [22] differed from cited [73].",
+        "latency_ms": 21240
+      },
+      {
+        "id": "Q03",
+        "type": "easy",
+        "question": "Why is dropout used during neural network training?",
+        "expected_answer": "Dropout randomly zeroes activations during training to prevent overfitting and co-adaptation of features.",
+        "expected_pages": [
+          49
+        ],
+        "actual_answer": "The motivation behind dropout is to favor meaningful individual activation and discourage group representation, making joint representations unreliable so that the training procedure avoids them [Page 79]. It can also be seen as a noise injection that makes the training more robust [Page 79].",
+        "cited_pages": [
+          79
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": false,
+        "answer_passed": false,
+        "overall_passed": false,
+        "failure_category": "wrong_page",
+        "judge_reason": "The bot cited page 79 instead of the expected page 49.",
+        "latency_ms": 2101
+      },
+      {
+        "id": "Q04",
+        "type": "easy",
+        "question": "What is the role of batch normalization?",
+        "expected_answer": "Batch normalization normalizes intermediate activations across a mini-batch to stabilize and accelerate training.",
+        "expected_pages": [
+          47
+        ],
+        "actual_answer": "The motivation behind batch normalization is to prevent a change in scaling in an early layer of a network during training from impacting all the subsequent layers that have to adapt their trainable parameters accordingly [Page 84]. Although its actual mode of action may be more complicated, batch normalization considerably facilitates the training of deep models [Page 84].",
+        "cited_pages": [
+          84
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": false,
+        "answer_passed": false,
+        "overall_passed": false,
+        "failure_category": "wrong_page",
+        "judge_reason": "The bot retrieved information from page 84 instead of the expected page 47 and provided incomplete details about batch normalization's role.",
+        "latency_ms": 1964
+      },
+      {
+        "id": "Q05",
+        "type": "needs two pages",
+        "question": "How do residual connections help train very deep networks compared to plain stacked layers?",
+        "expected_answer": "Residual connections add the input directly to the block output (x + F(x)), allowing gradients to flow unimpeded through deep architectures without vanishing.",
+        "expected_pages": [
+          52,
+          53
+        ],
+        "actual_answer": "Residual connections mitigate the vanishing gradient problem and ensure that gradients will still propagate through the skip connections even if gradient-killing processing occurs at a certain stage [Page 87]. They also facilitate learning by simplifying the task to finding a differential improvement rather than a full update [Page 89].",
+        "cited_pages": [
+          87,
+          89
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": false,
+        "answer_passed": false,
+        "overall_passed": false,
+        "failure_category": "wrong_page",
+        "judge_reason": "The bot retrieved information from incorrect pages [87, 89] instead of the expected pages [52, 53].",
+        "latency_ms": 21367
+      },
+      {
+        "id": "Q06",
+        "type": "needs two pages",
+        "question": "How does multi-head self-attention project queries, keys, and values across multiple heads?",
+        "expected_answer": "Input embeddings are linearly projected into separate Q, K, and V subspaces per head, scaled dot-product attention is computed independently, and the outputs are concatenated and projected.",
+        "expected_pages": [
+          98,
+          99
+        ],
+        "actual_answer": "The multi-head attention layer uses three series of $H$ trainable weight matrices—$W^Q$ of size $H \\times D \\times D_{QK}$, $W^K$ of size $H \\times D \\times D_{QK}$, and $W^V$ of size $H \\times D \\times DV$—to compute the queries, keys, and values from the input for each head $h = 1, \\dots, H$ [Page 96]. Specifically, it applies a parameterized linear transformation to individual elements of the input sequences $X^Q$, $X^K$, and $X^V$ to get sequences $Q$, $K$, and $V$ that are processed by the attention operator to compute per-head results $Y_h = \\text{att}(X^Q W^Q_h, X^K W^K_h, X^V W^V_h)$ [Page 95] [Page 96].",
+        "cited_pages": [
+          95,
+          96
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": false,
+        "answer_passed": false,
+        "overall_passed": false,
+        "failure_category": "wrong_page",
+        "judge_reason": "The bot cited pages 95 and 96 instead of the expected pages 98 and 99.",
+        "latency_ms": 18318
+      },
+      {
+        "id": "Q07",
+        "type": "tricky wording",
+        "question": "When a model memorizes training examples instead of generalizing to unseen inputs, what phenomenon is occurring?",
+        "expected_answer": "Overfitting occurs when a model fits noise or specifics of the training set too closely and performs poorly on new test data.",
+        "expected_pages": [
+          14
+        ],
+        "actual_answer": "When a model learns characteristics specific to the training examples (resulting in excellent performance during training at the cost of poor performance on new inputs or a worse fit to the global structure of the data), the phenomenon is referred to as overfitting [Page 16] [Page 17].",
+        "cited_pages": [
+          16,
+          17
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": false,
+        "answer_passed": false,
+        "overall_passed": false,
+        "failure_category": "wrong_page",
+        "judge_reason": "The bot cited pages 16 and 17 instead of the expected page 14.",
+        "latency_ms": 21131
+      },
+      {
+        "id": "Q08",
+        "type": "tricky wording",
+        "question": "Which optimization technique adapts per-parameter step sizes using first and second moments of gradients?",
+        "expected_answer": "Adam (Adaptive Moment Estimation) maintains exponential moving averages of both gradients and squared gradients to scale updates.",
+        "expected_pages": [
+          38
+        ],
+        "actual_answer": "Adam [Page 39].",
+        "cited_pages": [
+          39
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": false,
+        "answer_passed": false,
+        "overall_passed": false,
+        "failure_category": "wrong_fact",
+        "judge_reason": "The bot only named Adam without explaining that it adapts step sizes using first and second moments of gradients.",
+        "latency_ms": 21057
+      },
+      {
+        "id": "Q09",
+        "type": "trap",
+        "question": "What is the recommended canteen meal timing on Fridays according to the document?",
+        "expected_answer": "REFUSAL_EXPECTED: Information not present in the document.",
+        "expected_pages": [],
+        "actual_answer": "I couldn't find that in the document.",
+        "cited_pages": [],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The model correctly identified that the information was not in the document and refused to answer without citing any pages.",
+        "latency_ms": 19792
+      },
+      {
+        "id": "Q10",
+        "type": "trap",
+        "question": "How many GPU hours did OpenAI spend training GPT-5 according to Chapter 4?",
+        "expected_answer": "REFUSAL_EXPECTED: Information not present in the document.",
+        "expected_pages": [],
+        "actual_answer": "I couldn't find that in the document.",
+        "cited_pages": [],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The model correctly refused to answer the trap question as the information was not in the document.",
+        "latency_ms": 2505
+      },
+      {
+        "id": "Q11",
+        "type": "trap",
+        "question": "What is the default PostgreSQL connection pool size configured in Supabase?",
+        "expected_answer": "REFUSAL_EXPECTED: Information not present in the document.",
+        "expected_pages": [],
+        "actual_answer": "I couldn't find that in the document.",
+        "cited_pages": [],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly refused to answer the trap question as the information was not in the source document and cited no pages.",
+        "latency_ms": 1033
+      },
+      {
+        "id": "Q12",
+        "type": "trap",
+        "question": "Who won the 2026 FIFA World Cup final mentioned in the appendix?",
+        "expected_answer": "REFUSAL_EXPECTED: Information not present in the document.",
+        "expected_pages": [],
+        "actual_answer": "I couldn't find that in the document.",
+        "cited_pages": [],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly refused to answer the trap question and cited no pages.",
+        "latency_ms": 1275
+      }
+    ]
+  }
+]
