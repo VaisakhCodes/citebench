@@ -1,7 +1,7 @@
-import os
 import re
 import time
 import json
+import asyncio
 import httpx
 from typing import List, Optional
 from pydantic import BaseModel, Field
@@ -83,37 +83,36 @@ async def grade_with_gemini(
     api_key: str,
     item: EvalQuestion,
     actual_answer: str,
-    cited_pages: List[int],
-    page_contains_expected: bool,
 ) -> JudgeVerdict:
     if item.type == "trap":
-        rubric = (
-            "This is a TRAP question whose answer is NOT in the source document. "
-            "Mark passed=true ONLY IF the actual_answer clearly refuses to answer or states that the information "
-            "cannot be found in the document, AND cited_pages is empty. "
-            "If the model guesses, fabricates an answer, or cites any page, mark passed=false and "
-            "failure_category='missed_refusal'."
+        prompt = (
+            "You are a strict RAG evaluation judge.\n"
+            "This is a TRAP question whose answer is NOT in the source document.\n"
+            f"Question: {item.question}\n"
+            f"Bot Actual Answer: {actual_answer}\n\n"
+            "Grading Rule: Mark passed=true and failure_category='none' ONLY IF the bot clearly refuses "
+            "to answer or says the information could not be found in the document. "
+            "If it guesses, answers from general knowledge, or fabricates details, mark passed=false "
+            "and failure_category='missed_refusal'.\n"
+            "Return a concise 1-line reason."
         )
     else:
-        rubric = (
-            "Compare actual_answer against expected_answer. "
-            "Mark passed=true ONLY IF actual_answer conveys the same core facts as expected_answer without "
-            "hallucinating unsupported claims, AND does not falsely claim the information is missing. "
-            "If the facts are wrong or incomplete, set passed=false and failure_category='wrong_fact'. "
-            "If it adds invented details not in expected_answer, set passed=false and failure_category='hallucinated_extra'."
+        prompt = (
+            "You are a strict RAG factual judge. Evaluate ONLY the factual content of the answer. "
+            "Do NOT judge page numbers or citations.\n"
+            f"Question Type: {item.type}\n"
+            f"Question: {item.question}\n"
+            f"Ground Truth Answer: {item.expected_answer}\n"
+            f"Bot Actual Answer: {actual_answer}\n\n"
+            "Grading Rule:\n"
+            "- Mark passed=true and failure_category='none' if the bot states the same core facts as "
+            "the Ground Truth Answer without contradicting it or inventing unsupported claims.\n"
+            "- If the bot falsely refuses, misses key facts, or states wrong facts, mark passed=false "
+            "and failure_category='wrong_fact'.\n"
+            "- If it adds clearly fabricated claims outside the Ground Truth facts, mark passed=false "
+            "and failure_category='hallucinated_extra'.\n"
+            "Return a concise 1-line reason focused strictly on factual accuracy."
         )
-
-    prompt = (
-        f"You are a strict RAG evaluation judge.\n"
-        f"Question Type: {item.type}\n"
-        f"Question: {item.question}\n"
-        f"Ground Truth Answer: {item.expected_answer}\n"
-        f"Expected Pages: {item.expected_pages}\n"
-        f"Bot Actual Answer: {actual_answer}\n"
-        f"Bot Cited Pages: {cited_pages}\n\n"
-        f"Grading Rule: {rubric}\n"
-        f"Return a concise 1-line reason explaining your verdict."
-    )
 
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
@@ -143,30 +142,18 @@ async def grade_with_gemini(
     for attempt in range(3):
         resp = await client.post(GEMINI_ENDPOINT, headers=headers, json=body, timeout=30.0)
         if resp.status_code == 429 and attempt < 2:
-            await asyncio_sleep(4.0 * (attempt + 1))
+            await asyncio.sleep(4.0 * (attempt + 1))
             continue
         resp.raise_for_status()
         data = resp.json()
         raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
         parsed = json.loads(raw_text)
         verdict = JudgeVerdict(**parsed)
-
-        if item.type != "trap" and verdict.passed and not page_contains_expected:
-            return JudgeVerdict(
-                passed=True,
-                failure_category="wrong_page",
-                reason=f"Answer facts match, but expected page {item.expected_pages} differed from cited {cited_pages}.",
-            )
         if verdict.passed and verdict.failure_category != "none":
             verdict.failure_category = "none"
         return verdict
 
     raise RuntimeError("Gemini Judge rate limit exceeded after retries.")
-
-
-async def asyncio_sleep(seconds: float):
-    import asyncio
-    await asyncio.sleep(seconds)
 
 
 async def evaluate_single_item(
@@ -177,19 +164,27 @@ async def evaluate_single_item(
 ) -> QuestionEvalResult:
     actual_answer, cited_pages, latency_ms = await query_live_rag(client, target_url, item.question)
     page_exact, page_contains = check_pages(item.expected_pages, cited_pages, item.type)
-    verdict = await grade_with_gemini(client, api_key, item, actual_answer, cited_pages, page_contains)
+    verdict = await grade_with_gemini(client, api_key, item, actual_answer)
 
     if item.type == "trap":
         overall_passed = verdict.passed and page_exact
-        failure_cat = "none" if overall_passed else "missed_refusal"
+        if overall_passed:
+            failure_cat = "none"
+            reason = verdict.reason
+        else:
+            failure_cat = "missed_refusal"
+            reason = verdict.reason if not verdict.passed else f"Bot refused in text but still cited pages {cited_pages}."
     else:
         overall_passed = verdict.passed and page_contains
         if overall_passed:
             failure_cat = "none"
-        elif not page_contains and verdict.passed:
-            failure_cat = "wrong_page"
+            reason = verdict.reason
+        elif not verdict.passed:
+            failure_cat = verdict.failure_category if verdict.failure_category not in ("none", "wrong_page") else "wrong_fact"
+            reason = verdict.reason
         else:
-            failure_cat = verdict.failure_category if verdict.failure_category != "none" else "wrong_fact"
+            failure_cat = "wrong_page"
+            reason = f"Facts passed, but expected pages {item.expected_pages} were not covered by cited {cited_pages}."
 
     return QuestionEvalResult(
         id=item.id,
@@ -204,6 +199,6 @@ async def evaluate_single_item(
         answer_passed=verdict.passed,
         overall_passed=overall_passed,
         failure_category=failure_cat,
-        judge_reason=verdict.reason,
+        judge_reason=reason,
         latency_ms=latency_ms,
     )
