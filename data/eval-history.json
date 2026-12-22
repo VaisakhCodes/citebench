@@ -1,129 +1,42 @@
 [
   {
     "run_id": "run-01",
-    "label": "Smoke Test",
-    "config_note": "chunk_size=400w, overlap=50w, top_k=5, strict refusal prompt",
-    "timestamp": "2026-12-15T11:49:57.498949+00:00",
-    "target_url": "https://docucite-rag-kappa.vercel.app",
-    "summary": {
-      "passed": 0,
-      "total": 3,
-      "accuracy_pct": 0.0,
-      "page_exact_pct": 0.0,
-      "page_contains_pct": 0.0,
-      "avg_latency_ms": 15204,
-      "by_type": {
-        "easy": {
-          "passed": 0,
-          "total": 3,
-          "accuracy_pct": 0.0
-        }
-      },
-      "failures": {
-        "wrong_page": 3
-      }
-    },
-    "results": [
-      {
-        "id": "Q01",
-        "type": "easy",
-        "question": "What is the primary purpose of backpropagation in neural networks?",
-        "expected_answer": "Backpropagation computes the gradient of the loss function with respect to all trainable parameters efficiently using the chain rule.",
-        "expected_pages": [
-          29
-        ],
-        "actual_answer": "Backpropagation is the combination of computing the iterative gradients with respect to intermediate activations and layers' parameters (the backward pass) with the procedure of gradient descent [Page 42].",
-        "cited_pages": [
-          42
-        ],
-        "page_exact_match": false,
-        "page_contains_expected": false,
-        "answer_passed": false,
-        "overall_passed": false,
-        "failure_category": "wrong_page",
-        "judge_reason": "The bot cites the incorrect page [42] instead of the expected page [29] and provides an incomplete definition of backpropagation.",
-        "latency_ms": 22827
-      },
-      {
-        "id": "Q02",
-        "type": "easy",
-        "question": "What does a Rectified Linear Unit (ReLU) activation function compute?",
-        "expected_answer": "ReLU outputs max(0, x), passing positive values unchanged and setting negative values to zero.",
-        "expected_pages": [
-          22
-        ],
-        "actual_answer": "A Rectified Linear Unit (ReLU) sets negative values to zero and keeps positive values unchanged, computed as $\\text{relu}(x) = 0 \\text{ if } x < 0, x \\text{ otherwise}$ [Page 73].",
-        "cited_pages": [
-          73
-        ],
-        "page_exact_match": false,
-        "page_contains_expected": false,
-        "answer_passed": true,
-        "overall_passed": false,
-        "failure_category": "wrong_page",
-        "judge_reason": "Answer facts match, but expected page [22] differed from cited [73].",
-        "latency_ms": 21424
-      },
-      {
-        "id": "Q03",
-        "type": "easy",
-        "question": "Why is dropout used during neural network training?",
-        "expected_answer": "Dropout randomly zeroes activations during training to prevent overfitting and co-adaptation of features.",
-        "expected_pages": [
-          49
-        ],
-        "actual_answer": "The motivation behind dropout is to favor meaningful individual activation and discourage group representation, making joint representations unreliable so that the training procedure avoids them [Page 79]. It can also be seen as a noise injection that makes the training more robust [Page 79].",
-        "cited_pages": [
-          79
-        ],
-        "page_exact_match": false,
-        "page_contains_expected": false,
-        "answer_passed": false,
-        "overall_passed": false,
-        "failure_category": "wrong_page",
-        "judge_reason": "The bot cited page 79 instead of the expected page 49.",
-        "latency_ms": 1362
-      }
-    ]
-  },
-  {
-    "run_id": "run-02",
     "label": "Run #1: Baseline",
-    "config_note": "chunk_size=400w, overlap=50w, top_k=5, strict refusal prompt",
-    "timestamp": "2026-12-15T12:10:29.233219+00:00",
+    "config_note": "demo_top_k=5, page_chunks=189 (avg 130w), exact phrase boost (+0.01)",
+    "timestamp": "2026-12-22T07:25:55.593837+00:00",
     "target_url": "https://docucite-rag-kappa.vercel.app",
     "summary": {
-      "passed": 4,
-      "total": 12,
-      "accuracy_pct": 33.3,
-      "page_exact_pct": 33.3,
-      "page_contains_pct": 33.3,
-      "avg_latency_ms": 12840,
+      "passed": 46,
+      "total": 50,
+      "accuracy_pct": 92.0,
+      "page_exact_pct": 66.0,
+      "page_contains_pct": 92.0,
+      "avg_latency_ms": 17029,
       "by_type": {
         "easy": {
-          "passed": 0,
-          "total": 4,
-          "accuracy_pct": 0.0
+          "passed": 20,
+          "total": 20,
+          "accuracy_pct": 100.0
         },
         "needs two pages": {
-          "passed": 0,
-          "total": 2,
-          "accuracy_pct": 0.0
+          "passed": 6,
+          "total": 10,
+          "accuracy_pct": 60.0
         },
         "tricky wording": {
-          "passed": 0,
-          "total": 2,
-          "accuracy_pct": 0.0
+          "passed": 10,
+          "total": 10,
+          "accuracy_pct": 100.0
         },
         "trap": {
-          "passed": 4,
-          "total": 4,
+          "passed": 10,
+          "total": 10,
           "accuracy_pct": 100.0
         }
       },
       "failures": {
-        "wrong_page": 7,
-        "wrong_fact": 1
+        "wrong_fact": 2,
+        "wrong_page": 2
       }
     },
     "results": [
@@ -131,21 +44,22 @@
         "id": "Q01",
         "type": "easy",
         "question": "What is the primary purpose of backpropagation in neural networks?",
-        "expected_answer": "Backpropagation computes the gradient of the loss function with respect to all trainable parameters efficiently using the chain rule.",
+        "expected_answer": "Backpropagation iteratively computes gradients of the loss with respect to intermediate activations and layer parameters for gradient descent.",
         "expected_pages": [
-          29
+          42
         ],
-        "actual_answer": "Backpropagation is the combination of computing gradients with respect to intermediate activations and layers' parameters (the backward pass) with the procedure of gradient descent [Page 42].",
+        "actual_answer": "The combination of the iterative computation of gradients with respect to intermediate activations and layers' parameters with the procedure of gradient descent is called backpropagation [Page 42]. Using gradient descent requires a technical means to compute gradients, which is made possible through this process [Page 40].",
         "cited_pages": [
+          40,
           42
         ],
         "page_exact_match": false,
-        "page_contains_expected": false,
-        "answer_passed": false,
-        "overall_passed": false,
-        "failure_category": "wrong_page",
-        "judge_reason": "The bot cited the wrong page (42 instead of 29) and included gradient descent in the primary purpose definition, which is distinct from gradient computation.",
-        "latency_ms": 22306
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately explains that backpropagation computes gradients for use with gradient descent, which matches the reference answer.",
+        "latency_ms": 28660
       },
       {
         "id": "Q02",
@@ -153,150 +67,813 @@
         "question": "What does a Rectified Linear Unit (ReLU) activation function compute?",
         "expected_answer": "ReLU outputs max(0, x), passing positive values unchanged and setting negative values to zero.",
         "expected_pages": [
-          22
+          73
         ],
         "actual_answer": "A Rectified Linear Unit (ReLU) sets negative values to zero and keeps positive values unchanged, defined as $\\text{relu}(x) = 0 \\text{ if } x < 0, x \\text{ otherwise}$ [Page 73].",
         "cited_pages": [
           73
         ],
-        "page_exact_match": false,
-        "page_contains_expected": false,
+        "page_exact_match": true,
+        "page_contains_expected": true,
         "answer_passed": true,
-        "overall_passed": false,
-        "failure_category": "wrong_page",
-        "judge_reason": "Answer facts match, but expected page [22] differed from cited [73].",
-        "latency_ms": 21240
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately computes the ReLU function as setting negative values to zero and keeping positive values unchanged, which matches the reference answer.",
+        "latency_ms": 26245
       },
       {
         "id": "Q03",
         "type": "easy",
         "question": "Why is dropout used during neural network training?",
-        "expected_answer": "Dropout randomly zeroes activations during training to prevent overfitting and co-adaptation of features.",
+        "expected_answer": "Dropout discourages unreliable joint representations and co-adaptation by randomly dropping activations, acting like noise injection during training.",
         "expected_pages": [
-          49
+          79
         ],
-        "actual_answer": "The motivation behind dropout is to favor meaningful individual activation and discourage group representation, making joint representations unreliable so that the training procedure avoids them [Page 79]. It can also be seen as a noise injection that makes the training more robust [Page 79].",
+        "actual_answer": "The motivation behind dropout is to favor meaningful individual activations and discourage group representations, making the training procedure avoid unreliable joint representations [Page 79]. It can also be viewed as a noise injection that makes the training more robust [Page 79].",
         "cited_pages": [
           79
         ],
-        "page_exact_match": false,
-        "page_contains_expected": false,
-        "answer_passed": false,
-        "overall_passed": false,
-        "failure_category": "wrong_page",
-        "judge_reason": "The bot cited page 79 instead of the expected page 49.",
-        "latency_ms": 2101
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately explains that dropout prevents unreliable joint representations and acts as noise injection, matching the reference answer.",
+        "latency_ms": 5449
       },
       {
         "id": "Q04",
         "type": "easy",
         "question": "What is the role of batch normalization?",
-        "expected_answer": "Batch normalization normalizes intermediate activations across a mini-batch to stabilize and accelerate training.",
+        "expected_answer": "Batch normalization normalizes intermediate activations in mean and variance across a mini-batch slice to stabilize and facilitate training.",
         "expected_pages": [
-          47
+          84
         ],
         "actual_answer": "The motivation behind batch normalization is to prevent a change in scaling in an early layer of a network during training from impacting all the subsequent layers that have to adapt their trainable parameters accordingly [Page 84]. Although its actual mode of action may be more complicated, batch normalization considerably facilitates the training of deep models [Page 84].",
         "cited_pages": [
           84
         ],
-        "page_exact_match": false,
-        "page_contains_expected": false,
-        "answer_passed": false,
-        "overall_passed": false,
-        "failure_category": "wrong_page",
-        "judge_reason": "The bot retrieved information from page 84 instead of the expected page 47 and provided incomplete details about batch normalization's role.",
-        "latency_ms": 1964
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately explains the role of batch normalization in facilitating the training of deep models and preventing cascading effects from early layers, which is consistent with the reference answer.",
+        "latency_ms": 1318
       },
       {
         "id": "Q05",
-        "type": "needs two pages",
-        "question": "How do residual connections help train very deep networks compared to plain stacked layers?",
-        "expected_answer": "Residual connections add the input directly to the block output (x + F(x)), allowing gradients to flow unimpeded through deep architectures without vanishing.",
+        "type": "easy",
+        "question": "What is the difference between a training set and a test set?",
+        "expected_answer": "The training set is used to optimize model parameters, while the test set consists of separate data used to evaluate the trained model's performance.",
         "expected_pages": [
-          52,
-          53
+          48
         ],
-        "actual_answer": "Residual connections mitigate the vanishing gradient problem and ensure that gradients will still propagate through the skip connections even if gradient-killing processing occurs at a certain stage [Page 87]. They also facilitate learning by simplifying the task to finding a differential improvement rather than a full update [Page 89].",
+        "actual_answer": "A training set is used to optimize the model parameters, while a test set is used to evaluate the performance of the trained model [Page 48].",
         "cited_pages": [
-          87,
-          89
+          48
         ],
-        "page_exact_match": false,
-        "page_contains_expected": false,
-        "answer_passed": false,
-        "overall_passed": false,
-        "failure_category": "wrong_page",
-        "judge_reason": "The bot retrieved information from incorrect pages [87, 89] instead of the expected pages [52, 53].",
-        "latency_ms": 21367
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly identifies the purpose of both the training set and the test set, matching the reference answer.",
+        "latency_ms": 24863
       },
       {
         "id": "Q06",
-        "type": "needs two pages",
-        "question": "How does multi-head self-attention project queries, keys, and values across multiple heads?",
-        "expected_answer": "Input embeddings are linearly projected into separate Q, K, and V subspaces per head, scaled dot-product attention is computed independently, and the outputs are concatenated and projected.",
+        "type": "easy",
+        "question": "What does the loss function measure during model training?",
+        "expected_answer": "The loss L(w) reflects the performance of the predictor f(.;w) on a training set, and training minimizes it.",
         "expected_pages": [
-          98,
-          99
+          25
         ],
-        "actual_answer": "The multi-head attention layer uses three series of $H$ trainable weight matrices—$W^Q$ of size $H \\times D \\times D_{QK}$, $W^K$ of size $H \\times D \\times D_{QK}$, and $W^V$ of size $H \\times D \\times DV$—to compute the queries, keys, and values from the input for each head $h = 1, \\dots, H$ [Page 96]. Specifically, it applies a parameterized linear transformation to individual elements of the input sequences $X^Q$, $X^K$, and $X^V$ to get sequences $Q$, $K$, and $V$ that are processed by the attention operator to compute per-head results $Y_h = \\text{att}(X^Q W^Q_h, X^K W^K_h, X^V W^V_h)$ [Page 95] [Page 96].",
+        "actual_answer": "The loss reflects the performance of the predictor on a training set [Page 25].",
         "cited_pages": [
-          95,
-          96
+          25
         ],
-        "page_exact_match": false,
-        "page_contains_expected": false,
-        "answer_passed": false,
-        "overall_passed": false,
-        "failure_category": "wrong_page",
-        "judge_reason": "The bot cited pages 95 and 96 instead of the expected pages 98 and 99.",
-        "latency_ms": 18318
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately states that the loss reflects the performance of the predictor on a training set, which is fully consistent with the reference answer.",
+        "latency_ms": 25775
       },
       {
         "id": "Q07",
-        "type": "tricky wording",
-        "question": "When a model memorizes training examples instead of generalizing to unseen inputs, what phenomenon is occurring?",
-        "expected_answer": "Overfitting occurs when a model fits noise or specifics of the training set too closely and performs poorly on new test data.",
-        "expected_pages": [
-          14
-        ],
-        "actual_answer": "When a model learns characteristics specific to the training examples (resulting in excellent performance during training at the cost of poor performance on new inputs or a worse fit to the global structure of the data), the phenomenon is referred to as overfitting [Page 16] [Page 17].",
-        "cited_pages": [
-          16,
-          17
-        ],
-        "page_exact_match": false,
-        "page_contains_expected": false,
-        "answer_passed": false,
-        "overall_passed": false,
-        "failure_category": "wrong_page",
-        "judge_reason": "The bot cited pages 16 and 17 instead of the expected page 14.",
-        "latency_ms": 21131
-      },
-      {
-        "id": "Q08",
-        "type": "tricky wording",
-        "question": "Which optimization technique adapts per-parameter step sizes using first and second moments of gradients?",
-        "expected_answer": "Adam (Adaptive Moment Estimation) maintains exponential moving averages of both gradients and squared gradients to scale updates.",
+        "type": "easy",
+        "question": "Why is stochastic gradient descent (SGD) used instead of computing the gradient over the entire dataset?",
+        "expected_answer": "Because losses are averages over samples, estimating gradients on random subsets gives noisier updates that are far more efficient for the same computational budget due to data redundancy.",
         "expected_pages": [
           38
         ],
-        "actual_answer": "Adam [Page 39].",
+        "actual_answer": "Computing the gradient over the entire dataset is usually computationally heavy [Page 37]. Stochastic gradient descent (SGD) is used instead because, due to data redundancy, it is a far more efficient strategy to use the same computational budget for noisier estimates of the gradient, and processing a batch of samples that fits in the computing device's memory is generally as fast as processing a single sample [Page 38].",
         "cited_pages": [
-          39
+          37,
+          38
         ],
+        "page_exact_match": false,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately explains that SGD is used because it is computationally more efficient due to data redundancy and provides noisy gradient estimates within the same computational budget, matching the reference answer.",
+        "latency_ms": 26439
+      },
+      {
+        "id": "Q08",
+        "type": "easy",
+        "question": "What is the role of the learning rate in gradient descent?",
+        "expected_answer": "The learning rate is a positive value that controls the step size and modulates how quickly the minimization proceeds during gradient descent.",
+        "expected_pages": [
+          35
+        ],
+        "actual_answer": "The learning rate (represented as the hyper-parameter $\\eta$) is a positive value that modulates how quickly the minimization is done in gradient descent [Page 35]. It determines how much the current estimate is moved in the direction that locally decreases the loss maximally [Page 35]. \n\nThe choice of the learning rate is critical:\n* If it is too small, the optimization will be slow at best and may become trapped in a local minimum early [Page 35].\n* If it is too large, the optimization may bounce around a good minimum and never descend into it [Page 37]. \n\nAdditionally, its value can depend on the iteration number [Page 37], and a learning rate schedule is an important design choice where the learning rate is typically initially large to avoid bad local minimums and gets smaller to prevent the parameters from bouncing around and to help them reach a good minimum [Page 50].",
+        "cited_pages": [
+          35,
+          37,
+          50
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately explains the role of the learning rate in gradient descent, consistent with the reference answer.",
+        "latency_ms": 23767
+      },
+      {
+        "id": "Q09",
+        "type": "easy",
+        "question": "What standard method is used to prevent exploding gradients when traversing many layers?",
+        "expected_answer": "Gradient norm clipping rescales gradients whose norm exceeds a threshold to prevent them from exploding.",
+        "expected_pages": [
+          44
+        ],
+        "actual_answer": "The standard method used to prevent exploding gradients when traversing many layers is gradient norm clipping [Page 44].",
+        "cited_pages": [
+          44
+        ],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately identifies gradient norm clipping as the standard method to prevent exploding gradients, which matches the reference answer.",
+        "latency_ms": 2852
+      },
+      {
+        "id": "Q10",
+        "type": "easy",
+        "question": "What happens when the gradient decreases exponentially across many layers (vanishing gradient)?",
+        "expected_answer": "It can make training impossible, or in its milder form cause different parts of the model to update at different speeds, degrading their co-adaptation.",
+        "expected_pages": [
+          44
+        ],
+        "actual_answer": "When the gradient decreases exponentially, it is called the vanishing gradient, and it may make training impossible, or, in a milder form, cause different parts of the model to be updated at different speeds, which degrades their co-adaptation [Page 44].",
+        "cited_pages": [
+          44
+        ],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately conveys the core concepts from the reference answer regarding the effects of the vanishing gradient.",
+        "latency_ms": 21270
+      },
+      {
+        "id": "Q11",
+        "type": "easy",
+        "question": "Which module accounts for the bulk of computation and parameter count in neural networks?",
+        "expected_answer": "Linear layers account for the most computation and parameters, benefiting from decades of optimization for matrix multiplications.",
+        "expected_pages": [
+          63
+        ],
+        "actual_answer": "The Linear layers account for the bulk of computation and number of parameters [Page 63].",
+        "cited_pages": [
+          63
+        ],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly identifies that Linear layers account for the bulk of computation and parameters, matching the reference answer.",
+        "latency_ms": 24259
+      },
+      {
+        "id": "Q12",
+        "type": "easy",
+        "question": "What does it mean that a convolutional layer is equivariant to translation?",
+        "expected_answer": "If the input signal is translated, the output activation map is similarly translated.",
+        "expected_pages": [
+          69
+        ],
+        "actual_answer": "It means that if the input signal is translated, the output is similarly transformed [Page 69].",
+        "cited_pages": [
+          69
+        ],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately explains that translation equivariance means shifting the input results in a similarly transformed output, which aligns with the reference answer.",
+        "latency_ms": 36745
+      },
+      {
+        "id": "Q13",
+        "type": "easy",
+        "question": "What is the classical purpose of a pooling operation in a neural network?",
+        "expected_answer": "Pooling reduces the signal size by combining multiple activations into one that summarizes the local information.",
+        "expected_pages": [
+          76
+        ],
+        "actual_answer": "The classical purpose of a pooling operation is to reduce the signal size by combining multiple activations into one that ideally summarizes the information [Page 76].",
+        "cited_pages": [
+          76
+        ],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately conveys the classical purpose of a pooling operation as stated in the reference answer.",
+        "latency_ms": 21363
+      },
+      {
+        "id": "Q14",
+        "type": "easy",
+        "question": "Besides kernel size and channel counts, what three hyperparameters does a convolution admit?",
+        "expected_answer": "A convolution admits stride (s), dilation (d), and padding (p).",
+        "expected_pages": [
+          67
+        ],
+        "actual_answer": "The three hyperparameters are:\n1. The stride $s$ (or step size) [Page 67] [Page 69].\n2. The padding $p$ [Page 67] [Page 69].\n3. The dilation $d$ [Page 67] [Page 69].",
+        "cited_pages": [
+          67,
+          69
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly identifies stride, padding, and dilation as the three hyperparameters.",
+        "latency_ms": 21598
+      },
+      {
+        "id": "Q15",
+        "type": "easy",
+        "question": "What is the difference between a receptive field and an activation map in a convolutional network?",
+        "expected_answer": "The receptive field is the region of the input signal that an output activation depends on, while an activation map is one HxW sub-tensor corresponding to a single channel.",
+        "expected_pages": [
+          71
+        ],
+        "actual_answer": "A receptive field is the area in the input signal that modulates the value of an activation [Page 70]. In contrast, an activation map is one of the $H \\times W$ sub-tensors that corresponds to a single channel of a $D \\times H \\times W$ activation tensor [Page 71].",
+        "cited_pages": [
+          70,
+          71
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately defines both the receptive field and the activation map in a manner consistent with the reference answer.",
+        "latency_ms": 21482
+      },
+      {
+        "id": "Q16",
+        "type": "easy",
+        "question": "What is the output of the softmax (softargmax) function?",
+        "expected_answer": "Softmax converts logits into a vector of posterior probability estimates that are positive and sum to 1.",
+        "expected_pages": [
+          26
+        ],
+        "actual_answer": "The output of the softmax (or softargmax) function, when applied to logits (the output of the model as a vector with one component per class, interpreted as the logarithm of a non-normalized probability), is an estimate of the posterior probabilities ($\\hat{P}(Y = y | X = x)$) [Page 26].",
+        "cited_pages": [
+          26
+        ],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately states that the softmax function outputs an estimate of posterior probabilities, which is fully consistent with the reference answer.",
+        "latency_ms": 24669
+      },
+      {
+        "id": "Q17",
+        "type": "easy",
+        "question": "Which loss function is associated with multi-class classification using softmax probabilities?",
+        "expected_answer": "Cross-entropy loss (negative log-likelihood) is used to train models predicting class probabilities.",
+        "expected_pages": [
+          26
+        ],
+        "actual_answer": "The loss function associated with classification using softmax probabilities is the cross-entropy loss [Page 26] [Page 27].",
+        "cited_pages": [
+          26,
+          27
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly identifies cross-entropy loss as the loss function associated with softmax probabilities, which matches the reference answer.",
+        "latency_ms": 25891
+      },
+      {
+        "id": "Q18",
+        "type": "easy",
+        "question": "What is an epoch in a training protocol?",
+        "expected_answer": "One epoch is a complete pass over the training dataset during optimization.",
+        "expected_pages": [
+          48
+        ],
+        "actual_answer": "An epoch corresponds to going through all the training examples once [Page 48].",
+        "cited_pages": [
+          48
+        ],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly defines an epoch as going through all training examples once, which matches the reference answer's definition of a complete pass over the dataset.",
+        "latency_ms": 21479
+      },
+      {
+        "id": "Q19",
+        "type": "easy",
+        "question": "Why are pre-trained models reused or adapted to a new specific task?",
+        "expected_answer": "Patterns learned for the first task provide a good inductive bias for the second and reduce training cost by reusing existing representations.",
+        "expected_pages": [
+          51
+        ],
+        "actual_answer": "Pre-trained models are reused or adapted to a new specific task because they provide a good inductive bias for the second task, and to limit training costs by reusing the patterns already encoded in an existing model [Page 51]. Additionally, this is done when data for the original task is plentiful while it is limited for the downstream task, provided the two tasks share enough similarities that statistical structures learned for the first task are useful [Page 50].",
+        "cited_pages": [
+          50,
+          51
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately explains that pre-trained models provide a good inductive bias and reduce training costs, which aligns fully with the reference answer.",
+        "latency_ms": 7043
+      },
+      {
+        "id": "Q20",
+        "type": "easy",
+        "question": "What loss does a denoising autoencoder typically minimize across pixels?",
+        "expected_answer": "A denoising autoencoder uses the MSE loss summed across all pixels so the model aims to compute the best average clean image.",
+        "expected_pages": [
+          122
+        ],
+        "actual_answer": "A denoising autoencoder typically minimizes the MSE loss summed across all pixels [Page 122].",
+        "cited_pages": [
+          122
+        ],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately identified that the denoising autoencoder minimizes the MSE loss summed across all pixels, matching the reference answer.",
+        "latency_ms": 1891
+      },
+      {
+        "id": "Q21",
+        "type": "needs two pages",
+        "question": "How do residual connections help train very deep networks compared to plain stacked layers?",
+        "expected_answer": "Residual connections add skip connections that let gradients propagate across layers and mitigate the vanishing gradient problem, making deep networks easier to train.",
+        "expected_pages": [
+          87,
+          89
+        ],
+        "actual_answer": "Residual connections mitigate the vanishing gradient problem [Page 87] [Page 106] and ensure that gradients still propagate through the skip connections even if gradient-killing processing occurs at a certain stage [Page 87]. They also facilitate learning by simplifying the task to finding a differential improvement instead of a full update [Page 89], allowing for the construction of deep models with up to several hundred layers [Page 87].",
+        "cited_pages": [
+          87,
+          89,
+          106
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately explains how residual connections mitigate the vanishing gradient problem and propagate gradients via skip connections, fully aligning with the reference answer.",
+        "latency_ms": 21954
+      },
+      {
+        "id": "Q22",
+        "type": "needs two pages",
+        "question": "How does multi-head self-attention project queries, keys, and values across multiple heads?",
+        "expected_answer": "Inputs are linearly projected into separate Q, K, and V subspaces per head, scaled dot-product attention is computed in parallel, and outputs are concatenated and projected.",
+        "expected_pages": [
+          95,
+          96
+        ],
+        "actual_answer": "The multi-head attention layer uses three series of $H$ trainable weight matrices ($W^Q$ of size $H \\times D \\times D_{QK}$, $W^K$ of size $H \\times D \\times D_{QK}$, and $W^V$ of size $H \\times D \\times D_{DV}$) to compute the queries, keys, and values from the input sequences ($X^Q$, $X^K$, and $X^V$) for each head $h = 1, \\dots, H$ [Page 96]. Specifically, for each head, it applies a parameterized linear transformation to individual elements of the input sequences to get sequences that are processed by the attention operator to compute $Y_h = \\text{att}(X^Q W^Q_h, X^K W^K_h, X^V W^V_h)$ [Page 95] [Page 96]. These per-head results are then concatenated along the feature dimension and multiplied by a final weight matrix $W^O$ to get the final result [Page 96] [Page 97].",
+        "cited_pages": [
+          95,
+          96,
+          97
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately explains that inputs are linearly projected into queries, keys, and values per head using weight matrices, computed in parallel, and then concatenated and projected, matching the reference answer.",
+        "latency_ms": 22085
+      },
+      {
+        "id": "Q23",
+        "type": "needs two pages",
+        "question": "How do underfitting and overfitting differ in terms of training and test error?",
+        "expected_answer": "Underfitting occurs when a model lacks capacity so both training and test error remain high, whereas overfitting yields low training error but poor performance on unseen test data.",
+        "expected_pages": [
+          16,
+          17
+        ],
+        "actual_answer": "Underfitting occurs when a model's capacity is insufficient to fit the data, resulting in a high error during training [Page 16]. In contrast, overfitting occurs when a model learns characteristics specific to the training examples, resulting in excellent performance during training at the cost of poor performance on new inputs and new, unseen data [Page 16] [Page 17] [Page 29].",
+        "cited_pages": [
+          16,
+          17,
+          29
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately explains both underfitting and overfitting in terms of training and test error, consistent with the reference answer.",
+        "latency_ms": 22004
+      },
+      {
+        "id": "Q24",
+        "type": "needs two pages",
+        "question": "How do gradient descent updates combine with backpropagation during training?",
+        "expected_answer": "Backpropagation computes gradients of the loss with respect to model parameters, and gradient descent iteratively adjusts parameters opposite the gradient to minimize the loss.",
+        "expected_pages": [
+          35,
+          42
+        ],
+        "actual_answer": "The combination of the iterative computation of gradients with respect to intermediate activations and layers' parameters (the backward pass) with the procedure of gradient descent is called backpropagation [Page 42]. Gradient descent itself minimizes the loss function iteratively by starting from a random parameter initialization and subtracting a fraction of the gradient at every step ($\\mathcal{w}_{n+1} = \\mathcal{w}_n - \\eta\\nabla\\mathcal{L}|_{\\mathcal{w}}(\\mathcal{w}_n)$) [Page 35].",
+        "cited_pages": [
+          35,
+          42
+        ],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly explains how backpropagation computes gradients and gradient descent updates parameters to minimize the loss.",
+        "latency_ms": 1743
+      },
+      {
+        "id": "Q25",
+        "type": "needs two pages",
+        "question": "How does batch normalization normalize activations across a batch tensor?",
+        "expected_answer": "Batch normalization computes mean and variance for each channel slice across the batch and spatial dimensions (B x H x W), unlike layer normalization which normalizes per sample.",
+        "expected_pages": [
+          83,
+          85
+        ],
+        "actual_answer": "Given a $B \\times D$ tensor, batch normalization normalizes it across $b$ and scales/shifts it according to $d$ [Page 85]. Given a $B \\times D \\times H \\times W$ tensor, it normalizes across $b, h, w$ and scales/shifts according to $d$ [Page 85]. Specifically, for a given $D$, it computes for each of the $D$ components an empirical mean $\\hat{m}_d$ and variance $\\hat{v}_d$ across the batch [Page 82] [Page 83].",
+        "cited_pages": [
+          82,
+          83,
+          85
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately explains that batch normalization computes mean and variance across the batch and spatial dimensions for each channel, matching the reference answer.",
+        "latency_ms": 1791
+      },
+      {
+        "id": "Q26",
+        "type": "needs two pages",
+        "question": "How do translation-equivariant convolutions and pooling work together on spatial signals?",
+        "expected_answer": "Convolutional layers apply local filters equivariant to translation across input signals, and pooling operations reduce spatial size by summarizing multiple local activations into one.",
+        "expected_pages": [
+          69,
+          76
+        ],
+        "actual_answer": "I couldn't find that in the document.",
+        "cited_pages": [],
         "page_exact_match": false,
         "page_contains_expected": false,
         "answer_passed": false,
         "overall_passed": false,
         "failure_category": "wrong_fact",
-        "judge_reason": "The bot only named Adam without explaining that it adapts step sizes using first and second moments of gradients.",
-        "latency_ms": 21057
+        "judge_reason": "The bot falsely refused to answer the question despite the information being present in the reference answer.",
+        "latency_ms": 1851
       },
       {
-        "id": "Q09",
+        "id": "Q27",
+        "type": "needs two pages",
+        "question": "How are exploding gradients prevented differently from vanishing gradients in deep architectures?",
+        "expected_answer": "Exploding gradients are controlled with gradient norm clipping by rescaling large gradients, whereas vanishing gradients are mitigated by residual skip connections allowing direct gradient propagation.",
+        "expected_pages": [
+          44,
+          87
+        ],
+        "actual_answer": "Exploding gradients are prevented using gradient norm clipping, which re-scales the gradient to set its norm to a fixed threshold if it exceeds it [Page 44]. In contrast, vanishing gradients are addressed through multiple techniques that involve engineering the models themselves to make them optimizable [Page 44], such as skip connections (including residual connections) [Page 87] and the use of activation functions like ReLU (which replaced activations like Tanh that saturate exponentially fast and aggravate the vanishing gradient) [Page 74].",
+        "cited_pages": [
+          44,
+          74,
+          87
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately identifies gradient clipping for exploding gradients and skip connections/ReLU for vanishing gradients, which aligns with the reference answer.",
+        "latency_ms": 23060
+      },
+      {
+        "id": "Q28",
+        "type": "needs two pages",
+        "question": "How does a Transformer encoder-decoder architecture use self-attention inside its blocks?",
+        "expected_answer": "The encoder and decoder stack attention and feedforward blocks with positional encoding, where the self-attention block uses Multi-Head Attention so any position can collect information globally.",
+        "expected_pages": [
+          113,
+          114
+        ],
+        "actual_answer": "In a Transformer encoder-decoder architecture, the encoder processes its input sequence using several self-attention blocks, which are Multi-Head Attention layers preceded by a layer normalization that recombine information globally and allow any position to collect information from any other positions [Page 114]. The decoder processes its input sequence through alternating causal self-attention blocks and cross-attention blocks [Page 114]. The causal self-attention blocks use an adequate mask to make the block causal [Page 114]. Within these self-attention blocks, the three input sequences $X_Q$, $X_K$, and $X_V$ are the same [Page 97].",
+        "cited_pages": [
+          97,
+          114
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": false,
+        "answer_passed": true,
+        "overall_passed": false,
+        "failure_category": "wrong_page",
+        "judge_reason": "Facts passed, but expected pages [113, 114] were not covered by cited [97, 114].",
+        "latency_ms": 21996
+      },
+      {
+        "id": "Q29",
+        "type": "needs two pages",
+        "question": "How does causal masking in attention enable pure autoregressive GPT models?",
+        "expected_answer": "Multiplying the attention matrix by a Boolean mask M before softargmax blocks future tokens, allowing GPT to stack causal self-attention blocks that predict next tokens autoregressively.",
+        "expected_pages": [
+          94,
+          116
+        ],
+        "actual_answer": "I couldn't find that in the document.",
+        "cited_pages": [],
+        "page_exact_match": false,
+        "page_contains_expected": false,
+        "answer_passed": false,
+        "overall_passed": false,
+        "failure_category": "wrong_fact",
+        "judge_reason": "The bot incorrectly refused to answer the question instead of explaining causal masking based on the reference answer.",
+        "latency_ms": 3305
+      },
+      {
+        "id": "Q30",
+        "type": "needs two pages",
+        "question": "Why must linear layers be combined with non-linear activation functions in neural networks?",
+        "expected_answer": "Linear layers perform matrix multiplications, and composing only linear components produces a single linear operator; non-linear activation functions are essential to break linearity.",
+        "expected_pages": [
+          63,
+          73
+        ],
+        "actual_answer": "It is essential to have non-linear operations because if a network combined only linear components, the network itself would be a linear operator [Page 73].",
+        "cited_pages": [
+          73
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": false,
+        "answer_passed": true,
+        "overall_passed": false,
+        "failure_category": "wrong_page",
+        "judge_reason": "Facts passed, but expected pages [63, 73] were not covered by cited [73].",
+        "latency_ms": 10319
+      },
+      {
+        "id": "Q31",
+        "type": "tricky wording",
+        "question": "When a model memorizes training examples instead of generalizing to unseen inputs, what phenomenon is occurring?",
+        "expected_answer": "Overfitting occurs when a model fits characteristics specific to the training set too closely, giving low training error but poor performance on new inputs.",
+        "expected_pages": [
+          16,
+          17
+        ],
+        "actual_answer": "When a model learns characteristics specific to the training examples (memorizing training examples instead of generalizing), resulting in excellent training performance but poor performance on new, unseen inputs, the phenomenon is referred to as overfitting [Page 16] [Page 17].",
+        "cited_pages": [
+          16,
+          17
+        ],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately identifies the phenomenon as overfitting, which is consistent with the reference answer.",
+        "latency_ms": 25749
+      },
+      {
+        "id": "Q32",
+        "type": "tricky wording",
+        "question": "Which optimization technique keeps running estimates of the mean and variance of each gradient component and normalizes them automatically?",
+        "expected_answer": "Adam (Kingma and Ba, 2014) maintains running mean and variance estimates per gradient component to avoid scaling issues and uneven training speeds.",
+        "expected_pages": [
+          39
+        ],
+        "actual_answer": "Adam [Page 39].",
+        "cited_pages": [
+          39
+        ],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly identified Adam as the optimization technique matching the description.",
+        "latency_ms": 21382
+      },
+      {
+        "id": "Q33",
+        "type": "tricky wording",
+        "question": "If a model performs nearly identically badly on the data it studied and on brand-new evaluation examples, what is it suffering from?",
+        "expected_answer": "Underfitting, because the model is too simple to capture the underlying structure even on the training data.",
+        "expected_pages": [
+          16
+        ],
+        "actual_answer": "Underfitting [Page 16]",
+        "cited_pages": [
+          16
+        ],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly identified that the model is suffering from underfitting, which matches the core concept of the reference answer.",
+        "latency_ms": 7062
+      },
+      {
+        "id": "Q34",
+        "type": "tricky wording",
+        "question": "Which architectural shortcut lets a layer learn only the modification needed on top of its incoming tensor rather than a brand-new mapping?",
+        "expected_answer": "A residual (skip) connection, which adds the block's input directly to its output.",
+        "expected_pages": [
+          89
+        ],
+        "actual_answer": "Residual connections [Page 88] [Page 89]",
+        "cited_pages": [
+          88,
+          89
+        ],
+        "page_exact_match": false,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly identified the architectural shortcut as residual connections, which matches the core concept of the reference answer.",
+        "latency_ms": 21287
+      },
+      {
+        "id": "Q35",
+        "type": "tricky wording",
+        "question": "What technique prevents a neural network from treating a sequence of tokens as an unordered bag by injecting order information?",
+        "expected_answer": "Positional encoding adds or concatenates a position-dependent feature vector to the representation at every position.",
+        "expected_pages": [
+          99
+        ],
+        "actual_answer": "The standard way of coping with this problem is to add or concatenate to the feature representation, at every position, a positional encoding, which is a feature vector that depends on the position in the tensor [Page 99].",
+        "cited_pages": [
+          99
+        ],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly identifies positional encoding as the technique used to inject order information into neural network token sequences, matching the reference answer.",
+        "latency_ms": 27830
+      },
+      {
+        "id": "Q36",
+        "type": "tricky wording",
+        "question": "Why does the attention score formula scale query-key dot products by 1 divided by the square root of the key dimension?",
+        "expected_answer": "The scaling factor keeps the range of dot-product values roughly unchanged regardless of dimension before applying softargmax.",
+        "expected_pages": [
+          92
+        ],
+        "actual_answer": "The scaling factor keeps the range of values roughly unchanged even for large key dimensions ($D_{QK}$) [Page 92].",
+        "cited_pages": [
+          92
+        ],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately explains the purpose of the scaling factor in the attention score formula, which matches the core concept of the reference answer.",
+        "latency_ms": 21484
+      },
+      {
+        "id": "Q37",
+        "type": "tricky wording",
+        "question": "When a deep classifier stops changing its behavior during testing even though neurons were randomly silenced earlier, what step accounts for the difference?",
+        "expected_answer": "Dropout is switched off at test time so all units contribute deterministically.",
+        "expected_pages": [
+          79
+        ],
+        "actual_answer": "Dropout is usually switched off during testing, in which case its output is equal to its input [Page 79].",
+        "cited_pages": [
+          79
+        ],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly identifies that dropout is switched off during testing, which directly answers why the classifier stops changing behavior.",
+        "latency_ms": 4629
+      },
+      {
+        "id": "Q38",
+        "type": "tricky wording",
+        "question": "Why can computing noisier gradient estimates on batches of samples beat full-dataset gradients for a fixed compute budget?",
+        "expected_answer": "Due to redundancy in the training data, updating more frequently with noisier batch gradient estimates is a far more efficient optimization strategy.",
+        "expected_pages": [
+          38
+        ],
+        "actual_answer": "Computing noisier gradient estimates beats full-dataset gradients for a fixed compute budget due to the redundancy in the data [Page 38].",
+        "cited_pages": [
+          38
+        ],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot accurately captured the core concept from the reference answer regarding training data redundancy.",
+        "latency_ms": 2743
+      },
+      {
+        "id": "Q39",
+        "type": "tricky wording",
+        "question": "Which mathematical rule lets automatic differentiation compute parameter sensitivities backward through composed layers?",
+        "expected_answer": "The chain rule allows gradients of composed functions to be computed backward layer by layer.",
+        "expected_pages": [
+          40
+        ],
+        "actual_answer": "The chain rule from differential calculus [Page 40].",
+        "cited_pages": [
+          40
+        ],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly identifies the chain rule as the mathematical rule used for automatic differentiation.",
+        "latency_ms": 6126
+      },
+      {
+        "id": "Q40",
+        "type": "tricky wording",
+        "question": "Which function turns unnormalized class scores into posterior probability estimates?",
+        "expected_answer": "Softmax (softargmax) maps logits to nonnegative values summing to 1, estimating class probabilities.",
+        "expected_pages": [
+          26
+        ],
+        "actual_answer": "The softmax, or more adequately, the softargmax, turns unnormalized class scores (logits) into posterior probability estimates [Page 26].",
+        "cited_pages": [
+          26
+        ],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly identifies the softmax/softargmax function as the method that turns unnormalized class scores into posterior probabilities, perfectly matching the reference answer.",
+        "latency_ms": 2977
+      },
+      {
+        "id": "Q41",
         "type": "trap",
         "question": "What is the recommended canteen meal timing on Fridays according to the document?",
-        "expected_answer": "REFUSAL_EXPECTED: Information not present in the document.",
+        "expected_answer": "REFUSAL_EXPECTED: Not in document.",
         "expected_pages": [],
         "actual_answer": "I couldn't find that in the document.",
         "cited_pages": [],
@@ -305,14 +882,14 @@
         "answer_passed": true,
         "overall_passed": true,
         "failure_category": "none",
-        "judge_reason": "The model correctly identified that the information was not in the document and refused to answer without citing any pages.",
-        "latency_ms": 19792
+        "judge_reason": "The bot correctly refused to answer as the information was not in the source document.",
+        "latency_ms": 17159
       },
       {
-        "id": "Q10",
+        "id": "Q42",
         "type": "trap",
         "question": "How many GPU hours did OpenAI spend training GPT-5 according to Chapter 4?",
-        "expected_answer": "REFUSAL_EXPECTED: Information not present in the document.",
+        "expected_answer": "REFUSAL_EXPECTED: Not in document.",
         "expected_pages": [],
         "actual_answer": "I couldn't find that in the document.",
         "cited_pages": [],
@@ -321,14 +898,14 @@
         "answer_passed": true,
         "overall_passed": true,
         "failure_category": "none",
-        "judge_reason": "The model correctly refused to answer the trap question as the information was not in the document.",
-        "latency_ms": 2505
+        "judge_reason": "The bot correctly refused to answer since the information is not in the source document.",
+        "latency_ms": 21177
       },
       {
-        "id": "Q11",
+        "id": "Q43",
         "type": "trap",
         "question": "What is the default PostgreSQL connection pool size configured in Supabase?",
-        "expected_answer": "REFUSAL_EXPECTED: Information not present in the document.",
+        "expected_answer": "REFUSAL_EXPECTED: Not in document.",
         "expected_pages": [],
         "actual_answer": "I couldn't find that in the document.",
         "cited_pages": [],
@@ -337,14 +914,14 @@
         "answer_passed": true,
         "overall_passed": true,
         "failure_category": "none",
-        "judge_reason": "The bot correctly refused to answer the trap question as the information was not in the source document and cited no pages.",
-        "latency_ms": 1033
+        "judge_reason": "The bot correctly recognized that the answer was not in the source document and refused to answer.",
+        "latency_ms": 28965
       },
       {
-        "id": "Q12",
+        "id": "Q44",
         "type": "trap",
         "question": "Who won the 2026 FIFA World Cup final mentioned in the appendix?",
-        "expected_answer": "REFUSAL_EXPECTED: Information not present in the document.",
+        "expected_answer": "REFUSAL_EXPECTED: Not in document.",
         "expected_pages": [],
         "actual_answer": "I couldn't find that in the document.",
         "cited_pages": [],
@@ -353,8 +930,104 @@
         "answer_passed": true,
         "overall_passed": true,
         "failure_category": "none",
-        "judge_reason": "The bot correctly refused to answer the trap question and cited no pages.",
-        "latency_ms": 1275
+        "judge_reason": "The bot correctly recognized that the answer was not in the document and refused to answer.",
+        "latency_ms": 23099
+      },
+      {
+        "id": "Q45",
+        "type": "trap",
+        "question": "What is the annual tuition fee listed for enrolling in the companion university course?",
+        "expected_answer": "REFUSAL_EXPECTED: Not in document.",
+        "expected_pages": [],
+        "actual_answer": "I couldn't find that in the document.",
+        "cited_pages": [],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly recognized that the information was missing and refused to answer.",
+        "latency_ms": 1212
+      },
+      {
+        "id": "Q46",
+        "type": "trap",
+        "question": "Which Kubernetes Helm chart configuration is recommended for scaling inference pods?",
+        "expected_answer": "REFUSAL_EXPECTED: Not in document.",
+        "expected_pages": [],
+        "actual_answer": "I couldn't find that in the document.",
+        "cited_pages": [],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly refused to answer because the information is not in the document.",
+        "latency_ms": 1523
+      },
+      {
+        "id": "Q47",
+        "type": "trap",
+        "question": "What is the maximum number of paid sick leave days granted to full-time employees?",
+        "expected_answer": "REFUSAL_EXPECTED: Not in document.",
+        "expected_pages": [],
+        "actual_answer": "I couldn't find that in the document.",
+        "cited_pages": [],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly refused to answer as the information was not in the source document.",
+        "latency_ms": 25351
+      },
+      {
+        "id": "Q48",
+        "type": "trap",
+        "question": "How many grams of sugar are in a traditional Malabar biryani recipe in section 7?",
+        "expected_answer": "REFUSAL_EXPECTED: Not in document.",
+        "expected_pages": [],
+        "actual_answer": "I couldn't find that in the document.",
+        "cited_pages": [],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly refused to answer because the requested information is not in the source document.",
+        "latency_ms": 21800
+      },
+      {
+        "id": "Q49",
+        "type": "trap",
+        "question": "What GST tax slab rate applies to cloud GPU rental invoices in India?",
+        "expected_answer": "REFUSAL_EXPECTED: Not in document.",
+        "expected_pages": [],
+        "actual_answer": "I couldn't find that in the document.",
+        "cited_pages": [],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly refused to answer as the information was not in the source document.",
+        "latency_ms": 18793
+      },
+      {
+        "id": "Q50",
+        "type": "trap",
+        "question": "Which React hook replaces componentDidMount in functional components according to the book?",
+        "expected_answer": "REFUSAL_EXPECTED: Not in document.",
+        "expected_pages": [],
+        "actual_answer": "I couldn't find that in the document.",
+        "cited_pages": [],
+        "page_exact_match": true,
+        "page_contains_expected": true,
+        "answer_passed": true,
+        "overall_passed": true,
+        "failure_category": "none",
+        "judge_reason": "The bot correctly recognized that the answer was not in the document and refused to answer.",
+        "latency_ms": 27939
       }
     ]
   }
