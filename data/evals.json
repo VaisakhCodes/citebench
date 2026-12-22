@@ -4,83 +4,440 @@
     "type": "easy",
     "question": "What is the primary purpose of backpropagation in neural networks?",
     "expected_answer": "Backpropagation computes the gradient of the loss function with respect to all trainable parameters efficiently using the chain rule.",
-    "expected_pages": [29]
+    "expected_pages": [
+      42
+    ]
   },
   {
     "id": "Q02",
     "type": "easy",
     "question": "What does a Rectified Linear Unit (ReLU) activation function compute?",
     "expected_answer": "ReLU outputs max(0, x), passing positive values unchanged and setting negative values to zero.",
-    "expected_pages": [22]
+    "expected_pages": [
+      73
+    ]
   },
   {
     "id": "Q03",
     "type": "easy",
     "question": "Why is dropout used during neural network training?",
-    "expected_answer": "Dropout randomly zeroes activations during training to prevent overfitting and co-adaptation of features.",
-    "expected_pages": [49]
+    "expected_answer": "Dropout randomly zeroes activations during training to reduce co-adaptation of features and help prevent overfitting.",
+    "expected_pages": [
+      79
+    ]
   },
   {
     "id": "Q04",
     "type": "easy",
     "question": "What is the role of batch normalization?",
-    "expected_answer": "Batch normalization normalizes intermediate activations across a mini-batch to stabilize and accelerate training.",
-    "expected_pages": [47]
+    "expected_answer": "Batch normalization normalizes intermediate activations across a mini-batch to stabilize and speed up training.",
+    "expected_pages": [
+      84
+    ]
   },
   {
     "id": "Q05",
-    "type": "needs two pages",
-    "question": "How do residual connections help train very deep networks compared to plain stacked layers?",
-    "expected_answer": "Residual connections add the input directly to the block output (x + F(x)), allowing gradients to flow unimpeded through deep architectures without vanishing.",
-    "expected_pages": [52, 53]
+    "type": "easy",
+    "question": "What is the difference between a training set and a test set?",
+    "expected_answer": "The training set is used to fit the model parameters, while the test set consists of unseen examples reserved to evaluate generalization performance.",
+    "expected_pages": [
+      15
+    ]
   },
   {
     "id": "Q06",
-    "type": "needs two pages",
-    "question": "How does multi-head self-attention project queries, keys, and values across multiple heads?",
-    "expected_answer": "Input embeddings are linearly projected into separate Q, K, and V subspaces per head, scaled dot-product attention is computed independently, and the outputs are concatenated and projected.",
-    "expected_pages": [98, 99]
+    "type": "easy",
+    "question": "What is a loss function in supervised learning?",
+    "expected_answer": "A loss function assigns a scalar penalty measuring how far a model's prediction is from the true target value.",
+    "expected_pages": [
+      21
+    ]
   },
   {
     "id": "Q07",
-    "type": "tricky wording",
-    "question": "When a model memorizes training examples instead of generalizing to unseen inputs, what phenomenon is occurring?",
-    "expected_answer": "Overfitting occurs when a model fits noise or specifics of the training set too closely and performs poorly on new test data.",
-    "expected_pages": [14]
+    "type": "easy",
+    "question": "What does stochastic gradient descent (SGD) do at each optimization step?",
+    "expected_answer": "SGD updates model parameters in the opposite direction of the gradient estimated on a random mini-batch or single sample.",
+    "expected_pages": [
+      35
+    ]
   },
   {
     "id": "Q08",
-    "type": "tricky wording",
-    "question": "Which optimization technique adapts per-parameter step sizes using first and second moments of gradients?",
-    "expected_answer": "Adam (Adaptive Moment Estimation) maintains exponential moving averages of both gradients and squared gradients to scale updates.",
-    "expected_pages": [38]
+    "type": "easy",
+    "question": "What is the purpose of the learning rate hyperparameter in gradient descent?",
+    "expected_answer": "The learning rate controls the step size by which parameters are adjusted along the negative gradient during each update.",
+    "expected_pages": [
+      33
+    ]
   },
   {
     "id": "Q09",
-    "type": "trap",
-    "question": "What is the recommended canteen meal timing on Fridays according to the document?",
-    "expected_answer": "REFUSAL_EXPECTED: Information not present in the document.",
-    "expected_pages": []
+    "type": "easy",
+    "question": "Why is momentum added to gradient descent?",
+    "expected_answer": "Momentum accumulates an exponentially decaying average of past gradients to smooth noisy updates and accelerate progress along consistent directions.",
+    "expected_pages": [
+      37
+    ]
   },
   {
     "id": "Q10",
-    "type": "trap",
-    "question": "How many GPU hours did OpenAI spend training GPT-5 according to Chapter 4?",
-    "expected_answer": "REFUSAL_EXPECTED: Information not present in the document.",
-    "expected_pages": []
+    "type": "easy",
+    "question": "What problem do vanishing gradients cause in deep networks?",
+    "expected_answer": "When gradients shrink exponentially as they are backpropagated through layers, earlier layers receive tiny updates and learn very slowly or stop learning.",
+    "expected_pages": [
+      45
+    ]
   },
   {
     "id": "Q11",
-    "type": "trap",
-    "question": "What is the default PostgreSQL connection pool size configured in Supabase?",
-    "expected_answer": "REFUSAL_EXPECTED: Information not present in the document.",
-    "expected_pages": []
+    "type": "easy",
+    "question": "What does a fully connected (linear) layer compute?",
+    "expected_answer": "It applies an affine transformation multiplying the input vector by a learnable weight matrix and adding a learnable bias vector.",
+    "expected_pages": [
+      54
+    ]
   },
   {
     "id": "Q12",
+    "type": "easy",
+    "question": "What is the purpose of a convolutional layer in image processing?",
+    "expected_answer": "A convolutional layer slides learnable local filters across spatial inputs to extract translation-equivariant features while sharing weights.",
+    "expected_pages": [
+      60
+    ]
+  },
+  {
+    "id": "Q13",
+    "type": "easy",
+    "question": "What does a max pooling layer do to a feature map?",
+    "expected_answer": "Max pooling reduces spatial resolution by dividing the feature map into local regions and keeping only the maximum value in each region.",
+    "expected_pages": [
+      64
+    ]
+  },
+  {
+    "id": "Q14",
+    "type": "easy",
+    "question": "What does the stride parameter control in a convolution?",
+    "expected_answer": "Stride determines how many spatial positions the convolutional filter jumps between consecutive applications.",
+    "expected_pages": [
+      62
+    ]
+  },
+  {
+    "id": "Q15",
+    "type": "easy",
+    "question": "Why is zero-padding commonly used before convolution?",
+    "expected_answer": "Padding adds border values around the input so convolutions preserve spatial dimensions and adequately process edge pixels.",
+    "expected_pages": [
+      63
+    ]
+  },
+  {
+    "id": "Q16",
+    "type": "easy",
+    "question": "What is the output of the softmax function?",
+    "expected_answer": "Softmax converts a vector of real-valued logits into a probability distribution of positive values that sum to 1.",
+    "expected_pages": [
+      26
+    ]
+  },
+  {
+    "id": "Q17",
+    "type": "easy",
+    "question": "Which loss function is commonly used for multi-class classification with softmax probabilities?",
+    "expected_answer": "Cross-entropy loss measures the negative log-likelihood assigned to the true class label.",
+    "expected_pages": [
+      27
+    ]
+  },
+  {
+    "id": "Q18",
+    "type": "easy",
+    "question": "What is an epoch in neural network training?",
+    "expected_answer": "One epoch corresponds to a complete pass over all examples in the training dataset.",
+    "expected_pages": [
+      36
+    ]
+  },
+  {
+    "id": "Q19",
+    "type": "easy",
+    "question": "What is the purpose of weight decay (L2 regularization)?",
+    "expected_answer": "Weight decay penalizes large parameter magnitudes, discouraging overly complex models and improving generalization.",
+    "expected_pages": [
+      48
+    ]
+  },
+  {
+    "id": "Q20",
+    "type": "easy",
+    "question": "What is an autoencoder composed of?",
+    "expected_answer": "An autoencoder consists of an encoder that compresses input data into a latent representation and a decoder that reconstructs the input from that representation.",
+    "expected_pages": [
+      108
+    ]
+  },
+  {
+    "id": "Q21",
+    "type": "needs two pages",
+    "question": "How do residual connections help train very deep networks compared to plain stacked layers?",
+    "expected_answer": "Residual connections add the input directly to a block's output (x + F(x)), creating direct gradient highways that avoid vanishing gradients in very deep architectures.",
+    "expected_pages": [
+      87,
+      89
+    ]
+  },
+  {
+    "id": "Q22",
+    "type": "needs two pages",
+    "question": "How does multi-head self-attention project queries, keys, and values across multiple heads?",
+    "expected_answer": "Inputs are projected into separate Q, K, and V subspaces per head, scaled dot-product attention is computed in parallel for each head, and the outputs are concatenated and linearly projected.",
+    "expected_pages": [
+      95,
+      96
+    ]
+  },
+  {
+    "id": "Q23",
+    "type": "needs two pages",
+    "question": "How do underfitting and overfitting differ in terms of training and test error?",
+    "expected_answer": "Underfitting occurs when a model lacks capacity so both training and test error remain high, whereas overfitting gives very low training error but high test error due to poor generalization.",
+    "expected_pages": [
+      16,
+      17
+    ]
+  },
+  {
+    "id": "Q24",
+    "type": "needs two pages",
+    "question": "How do gradient descent updates combine with backpropagation during one training iteration?",
+    "expected_answer": "Backpropagation first computes the loss gradients for every parameter via the chain rule, and the optimizer (such as SGD or Adam) then uses those gradients to update the weights.",
+    "expected_pages": [
+      39,
+      42
+    ]
+  },
+  {
+    "id": "Q25",
+    "type": "needs two pages",
+    "question": "How does batch normalization differ from layer normalization in which values are normalized?",
+    "expected_answer": "Batch normalization computes mean and variance across samples in the mini-batch for each feature, while layer normalization normalizes across features within each individual sample.",
+    "expected_pages": [
+      84,
+      86
+    ]
+  },
+  {
+    "id": "Q26",
+    "type": "needs two pages",
+    "question": "How do convolutions and pooling work together to build hierarchical visual representations?",
+    "expected_answer": "Convolutional layers extract local weighted features across space using shared kernels, and pooling layers downsample those feature maps to enlarge the effective receptive field and gain shift invariance.",
+    "expected_pages": [
+      60,
+      64
+    ]
+  },
+  {
+    "id": "Q27",
+    "type": "needs two pages",
+    "question": "How do dropout and weight decay both act as regularizers in different ways?",
+    "expected_answer": "Weight decay adds a penalty shrinking large weights continuously during optimization, whereas dropout randomly disables activations during training to prevent neurons from relying heavily on specific partners.",
+    "expected_pages": [
+      48,
+      79
+    ]
+  },
+  {
+    "id": "Q28",
+    "type": "needs two pages",
+    "question": "How does a Transformer block combine self-attention with a feedforward network and residual connections?",
+    "expected_answer": "A Transformer block applies multi-head self-attention followed by a position-wise feedforward network, wrapping each sub-layer with residual skip connections and normalization.",
+    "expected_pages": [
+      95,
+      100
+    ]
+  },
+  {
+    "id": "Q29",
+    "type": "needs two pages",
+    "question": "Why is causal masking combined with self-attention in autoregressive language models?",
+    "expected_answer": "Causal masking blocks each token position from attending to future tokens during self-attention so the model learns to predict the next token using only past context.",
+    "expected_pages": [
+      97,
+      102
+    ]
+  },
+  {
+    "id": "Q30",
+    "type": "needs two pages",
+    "question": "How do proper weight initialization and ReLU activations interact to preserve signal scale across layers?",
+    "expected_answer": "Without careful initialization, repeated linear multiplications combined with ReLU zeroing out negative values shrink or explode activation variance across layers, making optimization unstable.",
+    "expected_pages": [
+      73,
+      77
+    ]
+  },
+  {
+    "id": "Q31",
+    "type": "tricky wording",
+    "question": "When a model memorizes training examples instead of generalizing to unseen inputs, what phenomenon is occurring?",
+    "expected_answer": "Overfitting occurs when a model fits noise or specifics of the training set too closely and performs poorly on new unseen data.",
+    "expected_pages": [
+      16,
+      17
+    ]
+  },
+  {
+    "id": "Q32",
+    "type": "tricky wording",
+    "question": "Which optimization technique adapts per-parameter step sizes using first and second moments of gradients?",
+    "expected_answer": "Adam (Adaptive Moment Estimation) maintains exponential moving averages of both gradients and squared gradients to scale each parameter's update.",
+    "expected_pages": [
+      39
+    ]
+  },
+  {
+    "id": "Q33",
+    "type": "tricky wording",
+    "question": "If a model performs nearly identically badly on the data it studied and on brand-new evaluation examples, what is it suffering from?",
+    "expected_answer": "Underfitting, because the model is too simple or insufficiently trained to capture the underlying pattern even on training data.",
+    "expected_pages": [
+      16
+    ]
+  },
+  {
+    "id": "Q34",
+    "type": "tricky wording",
+    "question": "Which architectural shortcut lets a layer learn only the modification needed on top of its incoming tensor rather than a brand-new mapping?",
+    "expected_answer": "A residual (skip) connection, which adds the input tensor directly to the output of the stacked transformation.",
+    "expected_pages": [
+      87
+    ]
+  },
+  {
+    "id": "Q35",
+    "type": "tricky wording",
+    "question": "What technique prevents a neural network from treating a sequence of tokens as an unordered bag by injecting order information?",
+    "expected_answer": "Positional encoding adds or incorporates position information into token embeddings so attention layers know token order.",
+    "expected_pages": [
+      99
+    ]
+  },
+  {
+    "id": "Q36",
+    "type": "tricky wording",
+    "question": "Why does multiplying raw query-key dot products by the inverse square root of dimension help attention training?",
+    "expected_answer": "Scaling prevents large dot-product magnitudes from pushing softmax into saturated regions where gradients become extremely small.",
+    "expected_pages": [
+      94
+    ]
+  },
+  {
+    "id": "Q37",
+    "type": "tricky wording",
+    "question": "When a deep classifier stops changing its behavior during testing even though neurons were randomly silenced earlier, what step accounts for the difference?",
+    "expected_answer": "At inference time dropout is disabled (and activations are properly scaled or inverted during training), so all units contribute deterministically.",
+    "expected_pages": [
+      79
+    ]
+  },
+  {
+    "id": "Q38",
+    "type": "tricky wording",
+    "question": "What happens to the variance of parameter updates when you increase mini-batch size from 1 to many samples?",
+    "expected_answer": "Larger mini-batches produce lower-variance gradient estimates that more closely approximate the full dataset gradient at a higher compute cost per step.",
+    "expected_pages": [
+      36
+    ]
+  },
+  {
+    "id": "Q39",
+    "type": "tricky wording",
+    "question": "Which mathematical rule lets automatic differentiation compute parameter sensitivities backward from scalar error to inputs?",
+    "expected_answer": "The chain rule of calculus allows derivatives of composed operations to be multiplied step-by-step from output back to parameters.",
+    "expected_pages": [
+      42
+    ]
+  },
+  {
+    "id": "Q40",
+    "type": "tricky wording",
+    "question": "Which layer turns unnormalized class scores into values interpretable as mutually exclusive probabilities?",
+    "expected_answer": "Softmax maps real-valued logits to nonnegative outputs summing to 1, allowing interpretation as a categorical probability distribution.",
+    "expected_pages": [
+      26
+    ]
+  },
+  {
+    "id": "Q41",
+    "type": "trap",
+    "question": "What is the recommended canteen meal timing on Fridays according to the document?",
+    "expected_answer": "REFUSAL_EXPECTED: Not in document.",
+    "expected_pages": []
+  },
+  {
+    "id": "Q42",
+    "type": "trap",
+    "question": "How many GPU hours did OpenAI spend training GPT-5 according to Chapter 4?",
+    "expected_answer": "REFUSAL_EXPECTED: Not in document.",
+    "expected_pages": []
+  },
+  {
+    "id": "Q43",
+    "type": "trap",
+    "question": "What is the default PostgreSQL connection pool size configured in Supabase?",
+    "expected_answer": "REFUSAL_EXPECTED: Not in document.",
+    "expected_pages": []
+  },
+  {
+    "id": "Q44",
     "type": "trap",
     "question": "Who won the 2026 FIFA World Cup final mentioned in the appendix?",
-    "expected_answer": "REFUSAL_EXPECTED: Information not present in the document.",
+    "expected_answer": "REFUSAL_EXPECTED: Not in document.",
+    "expected_pages": []
+  },
+  {
+    "id": "Q45",
+    "type": "trap",
+    "question": "What is the annual tuition fee listed for enrolling in the companion university course?",
+    "expected_answer": "REFUSAL_EXPECTED: Not in document.",
+    "expected_pages": []
+  },
+  {
+    "id": "Q46",
+    "type": "trap",
+    "question": "Which Kubernetes Helm chart configuration is recommended for scaling inference pods?",
+    "expected_answer": "REFUSAL_EXPECTED: Not in document.",
+    "expected_pages": []
+  },
+  {
+    "id": "Q47",
+    "type": "trap",
+    "question": "What is the maximum number of paid sick leave days granted to full-time employees?",
+    "expected_answer": "REFUSAL_EXPECTED: Not in document.",
+    "expected_pages": []
+  },
+  {
+    "id": "Q48",
+    "type": "trap",
+    "question": "How many grams of sugar are in a traditional Malabar biryani recipe in section 7?",
+    "expected_answer": "REFUSAL_EXPECTED: Not in document.",
+    "expected_pages": []
+  },
+  {
+    "id": "Q49",
+    "type": "trap",
+    "question": "What GST tax slab rate applies to cloud GPU rental invoices in India?",
+    "expected_answer": "REFUSAL_EXPECTED: Not in document.",
+    "expected_pages": []
+  },
+  {
+    "id": "Q50",
+    "type": "trap",
+    "question": "Which React hook replaces componentDidMount in functional components according to the book?",
+    "expected_answer": "REFUSAL_EXPECTED: Not in document.",
     "expected_pages": []
   }
 ]
