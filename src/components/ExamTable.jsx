@@ -1,5 +1,6 @@
 import React, { Fragment, useState } from 'react';
 import { categories } from './CategoryHistory.jsx';
+import { failureLabels } from './Scoreboard.jsx';
 
 const filters = [
   ['All', () => true],
@@ -14,13 +15,15 @@ const formatLatency = new Intl.NumberFormat('en-US');
 export function PageChips({ pages, empty = 'None' }) {
   return pages?.length ? (
     <span className="page-chips">
-      {pages.map((page, index) => <span className="page-chip number" key={`${page}-${index}`}>p. {page}</span>)}
+      {pages.map((page, index) => <span className="page-chip number" key={`${page}-${index}`}>[p. {page}]</span>)}
     </span>
   ) : <span className="subtle">{empty}</span>;
 }
 
-export function Verdict({ passed }) {
-  return <span className={`verdict ${passed ? 'pass' : 'fail'}`}>{passed ? 'Pass' : 'Fail'}</span>;
+export function Verdict({ passed, failure }) {
+  if (passed) return <span className="badge pass">Pass</span>;
+  if (!failureLabels[failure]) return <span className="badge fail">Fail</span>;
+  return <span className={`badge ${failure}`}><span className="sr-only">Fail — </span>{failureLabels[failure]}</span>;
 }
 
 function Audit({ row }) {
@@ -89,7 +92,7 @@ export default function ExamTable({ results = [] }) {
                       </button>
                     </td>
                     <td className="row-category">{categories[row.type] ?? row.type}</td>
-                    <td className="row-verdict"><Verdict passed={row.overall_passed} /></td>
+                    <td className="row-verdict"><Verdict passed={row.overall_passed} failure={row.failure_category} /></td>
                     <td className="number row-latency">{row.latency_ms == null ? '—' : `${formatLatency.format(row.latency_ms)} ms`}</td>
                   </tr>
                   {isOpen && <tr id={auditId} className="audit-row"><td colSpan={5}><Audit row={row} /></td></tr>}

@@ -42,20 +42,22 @@ export default function App() {
         <section className="hero" data-enter aria-labelledby="benchmark-title">
           <div className="intro">
             <div>
-              <h1 id="benchmark-title">RAG Evaluation Observatory</h1>
-              <p>How DocuCite answers questions, cites pages, and refuses unsupported requests.</p>
+              <h1 id="benchmark-title">RAG Evaluation <em>Observatory</em></h1>
+              <p>DocuCite’s answers, page citations, and refusals graded against the benchmark.</p>
             </div>
             <a className="target-link" href={target} target="_blank" rel="noreferrer">
-              <span className="target-dot" aria-hidden="true" /> DocuCite deployment <span aria-hidden="true">↗</span>
+              Open DocuCite <span aria-hidden="true">↗</span>
             </a>
           </div>
-          {run && <Scoreboard run={run} />}
+          {run && (
+            <>
+              <Scoreboard run={run} />
+              <CategoryHistory run={run} runs={history} onRunChange={setRunId} />
+            </>
+          )}
         </section>
         {run ? (
-          <>
-            <CategoryHistory run={run} runs={history} onRunChange={setRunId} />
-            <ExamTable key={run.run_id} results={run.results} />
-          </>
+          <ExamTable key={run.run_id} results={run.results} />
         ) : <p className="empty">No benchmark runs are available.</p>}
       </main>
       <footer className="wrap site-footer">
