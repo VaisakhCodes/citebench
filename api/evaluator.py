@@ -8,6 +8,8 @@ from pydantic import BaseModel, Field
 
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 GEMINI_ENDPOINT = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
+RETRY_STATUSES = {429, 500, 502, 503, 504}
+RETRY_DELAYS = (3.0, 6.0, 10.0)
 
 
 class EvalQuestion(BaseModel):
@@ -65,12 +67,39 @@ def check_pages(expected_pages: List[int], cited_pages: List[int], q_type: str) 
     return exact_match, contains_expected
 
 
+async def post_with_retry(
+    client: httpx.AsyncClient,
+    url: str,
+    *,
+    json_body: dict,
+    headers: Optional[dict] = None,
+    timeout: float = 65.0,
+) -> tuple[httpx.Response, int]:
+    last_exc = None
+    for attempt in range(len(RETRY_DELAYS) + 1):
+        start = time.perf_counter()
+        try:
+            resp = await client.post(url, headers=headers, json=json_body, timeout=timeout)
+            latency_ms = int((time.perf_counter() - start) * 1000)
+            if resp.status_code in RETRY_STATUSES and attempt < len(RETRY_DELAYS):
+                await asyncio.sleep(RETRY_DELAYS[attempt])
+                continue
+            resp.raise_for_status()
+            return resp, latency_ms
+        except (httpx.TimeoutException, httpx.TransportError) as exc:
+            last_exc = exc
+            if attempt < len(RETRY_DELAYS):
+                await asyncio.sleep(RETRY_DELAYS[attempt])
+                continue
+            raise
+    if last_exc:
+        raise last_exc
+    raise RuntimeError(f"Request failed after retries: {url}")
+
+
 async def query_live_rag(client: httpx.AsyncClient, target_url: str, question: str) -> tuple[str, List[int], int]:
     url = f"{target_url.rstrip('/')}/api/chat"
-    start = time.perf_counter()
-    resp = await client.post(url, json={"question": question}, timeout=45.0)
-    latency_ms = int((time.perf_counter() - start) * 1000)
-    resp.raise_for_status()
+    resp, latency_ms = await post_with_retry(client, url, json_body={"question": question}, timeout=65.0)
     payload = resp.json()
     answer = str(payload.get("answer") or payload.get("reply") or "").strip()
     raw_citations = payload.get("citations") or payload.get("sources") or []
@@ -139,21 +168,14 @@ async def grade_with_gemini(
         "x-goog-api-key": api_key,
     }
 
-    for attempt in range(3):
-        resp = await client.post(GEMINI_ENDPOINT, headers=headers, json=body, timeout=30.0)
-        if resp.status_code == 429 and attempt < 2:
-            await asyncio.sleep(4.0 * (attempt + 1))
-            continue
-        resp.raise_for_status()
-        data = resp.json()
-        raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
-        parsed = json.loads(raw_text)
-        verdict = JudgeVerdict(**parsed)
-        if verdict.passed and verdict.failure_category != "none":
-            verdict.failure_category = "none"
-        return verdict
-
-    raise RuntimeError("Gemini Judge rate limit exceeded after retries.")
+    resp, _ = await post_with_retry(client, GEMINI_ENDPOINT, headers=headers, json_body=body, timeout=45.0)
+    data = resp.json()
+    raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
+    parsed = json.loads(raw_text)
+    verdict = JudgeVerdict(**parsed)
+    if verdict.passed and verdict.failure_category != "none":
+        verdict.failure_category = "none"
+    return verdict
 
 
 async def evaluate_single_item(

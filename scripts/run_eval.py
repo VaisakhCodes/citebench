@@ -39,6 +39,7 @@ async def run_benchmark(label: str, config_note: str, delay: float, limit: int):
     print(f"Questions : {len(questions)}\n")
 
     results = []
+    error_count = 0
     async with httpx.AsyncClient() as client:
         for idx, item in enumerate(questions, start=1):
             try:
@@ -48,7 +49,9 @@ async def run_benchmark(label: str, config_note: str, delay: float, limit: int):
                 print(f"[{idx:02d}/{len(questions):02d}] {item.id} ({item.type}) -> {status} | Cited: {res.cited_pages} vs Exp: {res.expected_pages} | {res.latency_ms}ms")
                 print(f"        Judge: {res.judge_reason}")
             except Exception as exc:
-                print(f"[{idx:02d}/{len(questions):02d}] {item.id} -> ERROR: {exc}")
+                error_count += 1
+                err_detail = str(exc).strip() or "no message"
+                print(f"[{idx:02d}/{len(questions):02d}] {item.id} -> ERROR ({type(exc).__name__}): {err_detail}")
             if idx < len(questions):
                 await asyncio.sleep(delay)
 
@@ -95,7 +98,7 @@ async def run_benchmark(label: str, config_note: str, delay: float, limit: int):
     history_path.write_text(json.dumps(history, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print("\n=== Summary ===")
-    print(f"Score         : {passed_count}/{total} ({run_record['summary']['accuracy_pct']}%)")
+    print(f"Score         : {passed_count}/{total} ({run_record['summary']['accuracy_pct']}%) | Network Errors: {error_count}")
     print(f"Page Match    : {run_record['summary']['page_contains_pct']}% (Exact: {run_record['summary']['page_exact_pct']}%)")
     print(f"Avg Latency   : {avg_latency} ms")
     print(f"Failures      : {failure_counts}")
@@ -106,7 +109,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run CiteBench evaluation against live DocuCite endpoint.")
     parser.add_argument("--label", default="Run #1: Baseline", help="Label for this evaluation run")
     parser.add_argument("--config", default="chunk_size=400w, overlap=50w, top_k=5, strict refusal prompt", help="Configuration summary")
-    parser.add_argument("--delay", type=float, default=2.5, help="Delay in seconds between live requests")
+    parser.add_argument("--delay", type=float, default=4.0, help="Delay in seconds between live requests")
     parser.add_argument("--limit", type=int, default=0, help="Optional limit on number of questions (0 = all)")
     args = parser.parse_args()
 
