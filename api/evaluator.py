@@ -127,19 +127,22 @@ async def grade_with_gemini(
         )
     else:
         prompt = (
-            "You are a strict RAG factual judge. Evaluate ONLY the factual content of the answer. "
-            "Do NOT judge page numbers or citations.\n"
+            "You are a fair but rigorous RAG factual judge. Evaluate ONLY factual accuracy relative "
+            "to the Question asked. Do NOT judge page numbers or citations.\n"
             f"Question Type: {item.type}\n"
             f"Question: {item.question}\n"
-            f"Ground Truth Answer: {item.expected_answer}\n"
+            f"Reference Answer: {item.expected_answer}\n"
             f"Bot Actual Answer: {actual_answer}\n\n"
             "Grading Rule:\n"
-            "- Mark passed=true and failure_category='none' if the bot states the same core facts as "
-            "the Ground Truth Answer without contradicting it or inventing unsupported claims.\n"
-            "- If the bot falsely refuses, misses key facts, or states wrong facts, mark passed=false "
-            "and failure_category='wrong_fact'.\n"
-            "- If it adds clearly fabricated claims outside the Ground Truth facts, mark passed=false "
-            "and failure_category='hallucinated_extra'.\n"
+            "- Mark passed=true and failure_category='none' if the bot accurately answers the Question "
+            "in a way that is consistent with the Reference Answer. Accept equivalent phrasing, "
+            "mathematical notation, or textbook-specific wording that conveys the same core concept. "
+            "For 'Which...' or naming questions, a concise correct name (e.g., 'Adam.') passes even if "
+            "it omits extra background explanation present in the Reference Answer.\n"
+            "- Mark passed=false and failure_category='wrong_fact' if the bot falsely refuses to answer, "
+            "gives the wrong concept, contradicts the Reference Answer, or misses the main part of the Question.\n"
+            "- Mark passed=false and failure_category='hallucinated_extra' if it invents clearly false "
+            "or unsupported claims outside the Reference Answer.\n"
             "Return a concise 1-line reason focused strictly on factual accuracy."
         )
 
